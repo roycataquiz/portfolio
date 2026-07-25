@@ -17,6 +17,7 @@ const ALL_TAGS: ("All" | ProjectTag)[] = [
   "Automation",
   "AI/ML",
   "Cloud",
+  "DevOps",
 ];
 
 export default function ProjectsSection() {

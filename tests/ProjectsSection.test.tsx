@@ -17,9 +17,28 @@ describe("ProjectsSection", () => {
 
   it("renders a filter tab for each known category", () => {
     render(<ProjectsSection />);
-    for (const tag of ["All", "Data Engineering", "Analytics", "Cloud"]) {
+    for (const tag of ["All", "Data Engineering", "Analytics", "Cloud", "DevOps"]) {
       expect(screen.getByRole("button", { name: tag })).toBeInTheDocument();
     }
+  });
+
+  it("exposes a filter tab for every tag used by a project", () => {
+    render(<ProjectsSection />);
+    const usedTags = new Set(projects.flatMap((p) => p.tags));
+    for (const tag of usedTags) {
+      expect(screen.getByRole("button", { name: tag })).toBeInTheDocument();
+    }
+  });
+
+  it("filters to DevOps projects when the DevOps tab is selected", async () => {
+    const user = userEvent.setup();
+    render(<ProjectsSection />);
+
+    const expected = projects.filter((p) => p.tags.includes("DevOps"));
+    expect(expected.length).toBeGreaterThan(0);
+
+    await user.click(screen.getByRole("button", { name: "DevOps" }));
+    expect(screen.getAllByRole("article")).toHaveLength(expected.length);
   });
 
   it("filters projects to the selected tag", async () => {
